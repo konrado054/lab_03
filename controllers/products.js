@@ -13,14 +13,24 @@ exports.getAddProduct = (req, res, next) => {
 }
 
 // /admin/add-product => POST
-exports.postAddProduct = (req, res, next) => {
-    const product = new Product(req.body.title);
-    product.save();
+exports.postAddProduct = async (req, res, next) => {
+    const title = req.body.title;
+    const image = req.file;
+    if(!image){
+        return res.status(422).render("add-product", {
+            pageTitle: "Add product", path: "/admin/add-product",
+            formCSS: true, productCSS: true,
+            activeAddProduct: true
+        });
+    }
+    const imageUrl = image.path;
+    const product = new Product(title, imageUrl);
+    await product.save();
     res.redirect('/');
 }
 
-exports.getProducts = (req, res, next) => {
-    const products = Product.fetchAll();
+exports.getProducts = async (req, res, next) => {
+    const products = await Product.fetchAll();
     res.render('shop', {
         prods: products,
         pageTitle: 'Shop',
