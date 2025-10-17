@@ -16,6 +16,8 @@ exports.getAddProduct = (req, res, next) => {
 exports.postAddProduct = async (req, res, next) => {
     const title = req.body.title;
     const image = req.file;
+    const price = req.body.price;
+    const desc = req.body.desc;
     if(!image){
         return res.status(422).render("add-product", {
             pageTitle: "Add product", path: "/admin/add-product",
@@ -24,7 +26,7 @@ exports.postAddProduct = async (req, res, next) => {
         });
     }
     const imageUrl = image.path;
-    const product = new Product(title, imageUrl);
+    const product = new Product(title, imageUrl, price, desc);
     await product.save();
     res.redirect('/');
 }
